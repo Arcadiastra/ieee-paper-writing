@@ -4,4 +4,4 @@ Structure: Problem and motivation -> key challenge -> approach and core mechanis
 
 Keep one coherent paragraph. A writing responsibility need not occupy its own sentence.
 
-Template: [LaTeX outline](../assets/templates/abstract.tex). Replace all slots with the actual study content.
+Template: [LaTeX outline](../assets/templates/abstract.tex). Replace all slots with the actual study content, and sort Index Terms alphabetically (A--Z).

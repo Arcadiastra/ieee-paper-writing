@@ -14,4 +14,4 @@ These templates provide section order and paragraph responsibilities without ass
 
 Add, merge, or remove paragraphs according to the study. Slots identify responsibilities, not sentences to copy verbatim. The corresponding `SKILL.md` supplies the writing rules.
 
-The `.tex` files are section snippets, not typesetting templates. Load the [placeholder macro](../assets/templates/template-macros.tex) before previewing. Replace every `\slot{...}` before using a snippet in the manuscript.
+The `.tex` files are section snippets, not typesetting templates. Load the [placeholder macro](../assets/templates/template-macros.tex) before previewing. In both drafts and final manuscripts, clear every `\slot{...}` and template instruction comment before writing or delivering manuscript `.tex` files; never leave any placeholder markers or explanatory placeholder statements anywhere in a `.tex` file (including body text, figure and table captions and notes, and all LaTeX comments).

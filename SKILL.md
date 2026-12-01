@@ -103,6 +103,7 @@ Respect section hard limits during drafting. In the final length pass, use recom
 - Ensure that the research problem, core contributions, and validation align with the target venue's scope and pass the preceding target-venue and scope verification.
 - Organize the argument around contributions: important problem -> key obstacle -> novel mechanism -> experimental evidence -> significance.
 - Allocate space to mechanism innovation. Do not turn the body into an implementation checklist or research diary. Do not include filesystem paths. Avoid internal codes; if necessary, define their full names on first use.
+- **In both drafts and final manuscripts, strictly prohibit any placeholder expressions anywhere in the paper's `.tex` files—including body text, abstract, title, Index Terms, equations, figure and table captions and notes, table cells, algorithm blocks, and all LaTeX comments (`% ...`).** This prohibition covers fill-in markers (such as `TBD`, `TODO`, `XXX`, and unreplaced `\slot{...}`), template instruction comments, and meta-instructional or conditional reminder statements disguised as prose (such as `... should be reported when ...`, `... should not be replaced by ...`, `... should be read from ...`, and `... should not be combined into ...`). When facts, experimental settings, or values are missing, list them as items to confirm in the conversation or revision notes rather than writing them into the `.tex` manuscript in any form, including comments. (The non-body layout line reservations for the author block and first-page footnote when author information is not yet provided are exempt, and must likewise carry no to-do or meta-instructional notes.)
 - Explain positively what the paper solves, how, and why it works. Unless requested, reserve limitations, unfinished work, and defensive negative boundary statements for the limitations and future work passage.
 - Preserve the conditions and evidence scope necessary for the conclusions. Calibrate certainty without diluting claims until they cease to explain the contribution. Express key conclusions affirmatively.
 - No specific numerical values in the abstract. Do not repeat numerical values from figures or tables in results analysis prose. Put necessary values in figures, tables, or mathematical expressions.
@@ -136,31 +137,42 @@ State necessary conditions affirmatively, for example `Under the stated assumpti
 ## Writing Logic and Terminology Guidelines
 
 - Prefer an overview-to-detail structure within paragraphs and clear transitions between paragraphs, using appropriate transition words, phrases, or paragraphs.
+- **Avoid fourth-level headings (`\paragraph`) unless strictly necessary, and keep the heading hierarchy within three levels** (`\section`, `\subsection`, and `\subsubsection`). While preserving the core section responsibilities required by each section skill, omit subheading levels whose content is shorter than roughly 15 rendered single-column lines or that split a discussion into only two categories, and use smooth transition words, sentences, or paragraphs instead to prevent fragmentation.
 - Advance one central judgment per paragraph: topic -> evidence or mechanism -> inference -> transition.
 - Attend to logical relationships between sentences: identify causation, progression, parallelism, contrast, conditions, or synthesis before choosing connectors such as `therefore`, `furthermore`, `meanwhile`, `however`, `under`, or `taken together`. Omit a connector when unnecessary.
+- **Avoid using more than two occurrences of `and` in a single sentence.** When a sentence contains more than two `and`s, split it into shorter sentences according to primary and secondary logic, rewrite lists of three or more parallel items with a serial (Oxford) comma (`A, B, and C`, using one `and`), or restructure clauses with subordination, participial phrases, or explicit logical connectors.
 - Keep technical terms, module names, abbreviations, symbols, and figure labels consistent. Do not rename technical concepts merely for variety.
 - Before finalizing, list the core terms and search the full text for each. **Ensure that every concept has one name, every name denotes one concept, and each is defined at first use.**
 - When a general word coincides with a specialized term of the field, use an unambiguous expression.
 - Pronouns and summarizing phrases such as `this`, `the two`, and `the model` must resolve to one specific object in the preceding text; when ambiguity exists, name the object.
 - When over length, remove empty emphasis and formulaic filler first. Every sentence should convey information or reasoning.
 
-## Figures and Tables
+## Figures, Tables, Algorithms, and Cross-References
 
 - **Figures must be self-explanatory. Symbols must be understandable or explicitly defined in problem definition or methodology. Do not add explanatory phrases or sentences as small gray text inside figures or tables.**
 - Put titles in LaTeX captions, not inside the graphics.
 - Add a legend when the visual encoding is unclear.
-- **Use concise caption phrases or sentences, at most 15 words, and keep every caption on one rendered PDF line.**
-- Cite every figure and table in the body.
+- **Use concise caption phrases or sentences, at most 15 words, and keep every caption on one rendered PDF line.** Keep algorithm titles similarly concise (preferably one rendered line and at most 15 words), with symbols strictly matching the text.
 - The caption names the object; axis labels and legends state the plotted quantities. Keep their roles distinct and **minimize repetition** among them.
 - Match in-figure fonts and sizes to the body text, and check the actual sizes and embedded fonts in the rendered PDF.
-- Elements of system and workflow diagrams must agree with the objects, locations, and names stated in the text.
-- Do not duplicate the same data in both a figure and a table. Prefer line plots for many experimental groups emphasizing trends, bar charts for fewer groups emphasizing comparisons, pie charts for proportions, and tables for dense heterogeneous data.
+- **Architecture, framework, system, and workflow diagrams exist to help readers grasp structure intuitively: convey structure visually wherever possible (using schematic modules, networks/topologies, data flows, and tensor/dimension shapes)**, limiting text to concise labels or symbols so that **text regions occupy at most 20% of the figure area**. Diagram elements must agree with the objects, locations, and names stated in the text.
+- Crop unnecessary whitespace from figures. Prefer a width-to-height aspect ratio of at least `4:3` for single-column figures, and lay out **two-column spanning figures (`figure*`) horizontally in a wide-and-flat proportion (`width >> height`, recommended aspect ratio `>= 2:1`)** so they do not consume excessive vertical page space.
+- Do not duplicate the same data in both a figure and a table. **Avoid tables unless necessary; integrate content with fewer than 3 data rows (excluding the header) or fewer than 3 columns directly into the prose instead of creating a table.** Prefer line plots for many experimental groups emphasizing trends, bar charts for fewer groups emphasizing comparisons, pie charts for proportions, and tables only for dense heterogeneous data or multi-dimensional exact-value comparisons.
+- **Explicitly cite every figure, table, and algorithm block in the body text**, advancing in the order they appear where possible. In LaTeX source, always cross-reference with `\label{...}` and `\ref{...}` joined by a non-breaking space (`~`), never hard-coded numbers. Target venue conventions take precedence; by default, follow the IEEE cross-reference format below:
+
+| Target | Mid-sentence | Start of sentence | Multiple / fine-grained examples | Avoid |
+| --- | --- | --- | --- | --- |
+| Figure | `Fig.~\ref{...}` | `Figure~\ref{...}` | `Figs.~\ref{...} and \ref{...}`, `Fig.~\ref{...}(a)` | `Fig.` at sentence start; hard-coded numbers |
+| Table | `Table~\ref{...}` | `Table~\ref{...}` | `Tables~\ref{...} and \ref{...}` (`IEEEtran` uses Roman numerals) | `Tab.`, `Tbl.`, lowercase `table` |
+| Algorithm | `Algorithm~\ref{...}` | `Algorithm~\ref{...}` | `Algorithms~\ref{...} and \ref{...}`, `line~5 of Algorithm~\ref{...}` | `Alg.`, `Algo.`, lowercase `algorithm` |
+| Equation | `(\ref{...})` or `\eqref{...}` | `Equation~(\ref{...})` | `(\ref{...})--(\ref{...})`, `Equations~(\ref{...}) and (\ref{...})` | `Eq. (1)` mid-sentence; starting a sentence with `(1)` |
+| Section | `Section~\ref{...}` | `Section~\ref{...}` | `Sections~\ref{...} and \ref{...}` (renders `II`, `II-A`) | Mixed casing; `Sec.` at sentence start |
 
 ## Formatting Rules
 
 In manuscript body text, figure captions, table captions, table notes, and table cells that you generate or revise, strictly prohibit manual bold emphasis using `\textbf{...}`, `\bfseries`, the legacy `\bf`, `\fontseries{b}\selectfont`, `\fontseries{bx}\selectfont`, or equivalent mechanisms. Do not circumvent this restriction through custom macros, local font settings, or math mode. Use regular text for contributions, terms, conclusions, and paragraph lead-ins; convey emphasis through content and structure.
 
-This restriction does not apply to font styles automatically generated by the official template or document class. Structural commands such as `\section{...}`, `\subsection{...}`, and `\paragraph{...}` remain permitted even when their output is bold. Preserve mathematically meaningful bold notation such as `\mathbf{...}`, `\boldsymbol{...}`, and `\bm{...}` for vectors and matrices, but do not use these commands to bold ordinary text.
+This restriction does not apply to font styles automatically generated by the official template or document class. Structural commands such as `\section{...}`, `\subsection{...}`, and `\subsubsection{...}` (as well as `\paragraph{...}` when strictly necessary) remain permitted even when their output is bold. Preserve mathematically meaningful bold notation such as `\mathbf{...}`, `\boldsymbol{...}`, and `\bm{...}` for vectors and matrices, but do not use these commands to bold ordinary text.
 
 ## Language Guidelines
 
@@ -215,9 +227,9 @@ Proofreading order:
 
 1. Check the target venue's topic scope. If there is a clear `out of scope` risk, immediately alert the user through the environment's user-confirmation dialog. Explain the relevant official scope entries, the manuscript's current content, and whether the risk concerns unclear presentation or a substantive research mismatch. If no dialog tool is available, give an explicit conversational alert and wait for confirmation.
 2. Compare the full structure with the suite's five-section structure; ask before major restructuring or rewriting.
-3. Compare each section with its section skill; ask before major restructuring or rewriting.
-4. Correct clear spelling, grammar, and formatting errors.
-5. Improve wording, sentences, paragraphs, transitions, and logical relations.
+3. Compare each section with its section skill, and check that the heading hierarchy stays within three levels without overly short (under roughly 15 lines) or two-category subheadings that should be omitted in favor of transitions; ask before major restructuring or rewriting.
+4. Correct clear spelling, grammar, and formatting errors, any leftover placeholder expressions anywhere in the `.tex` files (including body text, captions, notes, and all LaTeX comments), and figure/table/algorithm/equation/section cross-reference format errors.
+5. Improve wording, sentences, paragraphs, transitions, and logical relations, eliminating sentences stacked with more than two occurrences of `and`.
 6. Resolve clear internal mismatches and contradictions.
 7. Review misleading expressions and claims stronger than the evidence. Keep conclusions that follow strictly from derivation exact, word conclusions drawn from experiments in proportion to their evidence, and check each degree or evaluative word against the experiment that supports it.
 8. Reduce repetition, retaining one detailed explanation or distinct perspectives where needed.
@@ -233,22 +245,23 @@ Editing checks:
 5. If over length, report it and propose low-loss reductions: repeated discussion -> rhetorical negation -> non-core engineering details -> redundant visuals and whitespace. Never silently alter margins, shrink fonts, or delete essential mechanisms.
 6. If figures show clear signs of fabricated data, immediately alert the author to the academic risk.
 7. If figures appear strongly suggestive of AI generation, flag the possible publication concern and propose redrawing.
-8. Crop unnecessary margins and prefer width-to-height ratios of at least 4:3 to save space. For portrait-oriented figures, propose rotation, coordinate transformations, or rearrangement of visual elements as appropriate.
+8. Crop unnecessary margins, prefer width-to-height ratios of at least `4:3` for single-column figures, and keep two-column spanning figures (`figure*`) in a wide-and-flat proportion (`width >> height`, recommended aspect ratio `>= 2:1`) to save space. For portrait-oriented single-column figures or overly tall two-column figures, propose horizontal subfigure rearrangement, rotation, coordinate transformations, or rearrangement of visual elements as appropriate.
 9. When the manuscript exists in several languages, synchronize all versions after every edit.
 10. Run verification builds in a way that leaves the user's working environment undisturbed, and confirm that the engine and fonts match the target template.
 11. For external reviews or rewrite drafts forwarded by the user, structural and stylistic suggestions may be adopted; verify each factual statement against code, data, and the manuscript before writing it in, and tell the user what was adopted and what was corrected.
 
 ## Overall Acceptance
 
-- The paper aligns with relevant topics within the target venue's scope, and the title, abstract, and Index Terms each contain at least one in-scope topic and at least one explicit noun naming a core research object within that scope.
+- The paper aligns with relevant topics within the target venue's scope, and the title, abstract, and Index Terms each contain at least one in-scope topic and at least one explicit noun naming a core research object within that scope; Index Terms are sorted alphabetically (A--Z) unless the target venue specifies otherwise.
 - Every core contribution has motivation, a method realization, and evidence.
 - Innovations connect across sections while retaining distinct roles.
-- Structure follows the suite or the user's explicit alternative.
+- Structure follows the suite or the user's explicit alternative; heading depth stays within three levels unless necessary, and overly short (under roughly 15 lines) or two-category sublevels are omitted with smooth transitions.
+- In both drafts and final manuscripts, no placeholders (such as `TBD`, `TODO`, `XXX`, or unreplaced `\slot{...}`), template instruction comments, or meta-instructional placeholder statements appear anywhere in the `.tex` files (including body text, abstract, captions, notes, tables, algorithm blocks, and all LaTeX comments).
 - Abstracts contain no specific numbers; results prose does not repeat plotted or tabulated values.
 - Experimental setup is concise, without unsolicited multi-seed studies or exhaustive engineering reproduction requirements.
-- Preserve true conditions and match connectors to logical relations.
-- Figures, equations, text, and citations agree; the complete PDF meets its length target.
+- Preserve true conditions, match connectors to logical relations, and avoid sentences with more than two occurrences of `and`.
+- Figures, tables, algorithm blocks, equations, text, and citations agree; every figure, table, and algorithm block is explicitly cited in the body using the proper format, and the complete PDF meets its length target.
 - The evidence consistency check passes: figures, metrics, comparison bases, and experimental settings agree with the actual runs.
 - Each core term has one meaning, and every reference resolves clearly.
 - For a conference or short paper, the official submission requirements are verified and met.
-- Figures show no apparent fabrication or AI-generation artifacts, and visuals agree with one another and the text.
+- Figures show no apparent fabrication or AI-generation artifacts; structural diagrams convey information primarily visually with text area at most 20%, two-column spanning figures maintain a wide-and-flat proportion (recommended `>= 2:1`), unnecessary small tables (fewer than 3 data rows or fewer than 3 columns) are integrated into prose, and visuals agree with one another and the text.

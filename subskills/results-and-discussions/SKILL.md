@@ -43,7 +43,7 @@ Choose broadly meaningful, well-defined metrics connected to problem definition 
 
 ### Main Results
 
-Use a two-column figure for a large result group if space permits. Multiple main experiments may receive separate subsections when justified by the contributions.
+Use a two-column spanning figure (`figure*`) for a large result group if space permits, arranging subfigures horizontally to maintain a wide-and-flat proportion (`width >> height`, recommended aspect ratio `>= 2:1`). Multiple main experiments may receive separate subsections when justified by the contributions.
 
 **Do not repeat specific values, percentages, or newly calculated numerical gains from figures and tables.** Visuals carry the numbers; prose explains comparisons, trends, and mechanisms qualitatively, linking back to the problem and method contributions.
 
@@ -62,7 +62,8 @@ Use the same approach as for main results without repeating the same conclusion.
 - **Do not write a laboratory report.** Full engineering reproducibility is not the narrative objective; explain the essential design. Keep numerical results in visuals and use mechanism-based qualitative interpretation in prose.
 - **For potentially challenging counterexamples, explain possible variation affirmatively rather than introducing negative defensive restrictions.**
 - Multiple random seeds are generally not required by default; robustness does not automatically require a multi-seed study.
-- Before and after drafting, run the Evidence Consistency Check of the main skill on figures, metrics, comparison bases, and experimental settings.
+- Keep the heading hierarchy within three levels and avoid fourth-level headings (`\paragraph`) unless strictly necessary; omit subheading levels shorter than roughly 15 lines or splitting into only two categories, using transitional prose instead.
+- Before and after drafting, run the Evidence Consistency Check of the main skill on figures, metrics, comparison bases, and experimental settings; list missing settings or data as items to confirm in conversation, and never write placeholder expressions anywhere in `.tex` files (including body text, figure and table captions and notes, tables, and LaTeX comments).
 
 ## Visual Selection
 
@@ -70,9 +71,9 @@ Use the same approach as for main results without repeating the same conclusion.
 | --- | --- | --- |
 | Line plot | Ordered or continuous axes; trends, degradation, sensitivity, or processes | Connecting unordered method categories as if continuous |
 | Bar chart | Comparisons among discrete methods, modules, ablations, or a few settings | Dense groups, excessive colors, confusing legends |
-| Table | Exact lookup, compact multi-metric comparisons, protocol differences, qualitative properties | Repeating a result figure or listing every implementation parameter |
+| Table | Exact lookup, compact multi-metric comparisons, protocol differences, qualitative properties | Repeating a result figure, listing every implementation parameter, unnecessary tables, or tables with fewer than 3 data rows or fewer than 3 columns |
 
-- Use one primary representation for the same data.
+- Use one primary representation for the same data. **Avoid tables unless necessary; integrate content with fewer than 3 data rows (excluding the header) or fewer than 3 columns directly into the prose.**
 - Panels should share a clear comparison theme. **Keep method colors and ordering consistent across figures and tables.** Use line styles or markers for monochrome readability.
 - Clearly show metric direction, units, axes, and legends. Select metrics, scales, and axis limits to make the method's advantages visible while preserving authentic data and consistent ranges for methods compared on the same metric.
 

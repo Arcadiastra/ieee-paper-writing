@@ -67,6 +67,11 @@ For a title such as *Deep Learning Approaches for Feeder Parameter Estimation*, 
 - Too narrow: *3-layer residual graph attention with leaky ReLU*.
 - Appropriate: *Graph attention networks*, *Non-convex optimization*, *Measurement uncertainty*.
 
+## Ordering and Format
+
+- **Sort all selected Index Terms alphabetically (A--Z)** (case-insensitive; break ties by subsequent letters, comparing multi-word phrases letter by letter from the first word). Follow the target venue's official ordering rule if it specifies otherwise.
+- Separate terms with commas, and follow the target official template for capitalization and terminal punctuation.
+
 # Review and Delivery
 
 When delegation is available and authorized, ask an independent reviewer to first read only the title, abstract, and Index Terms and search for the target venue's topic scope. Request:
@@ -76,7 +81,7 @@ When delegation is available and authorized, ask an independent reviewer to firs
 
 If an independent reviewer cannot be assigned, perform this part of the review in the main agent.
 
-Then read the body to check that every method and result judgment is supported, that specific numerical values are absent from the abstract, and that the logical chain is complete. Check smooth, logically accurate connectors and the target venue's known length requirements.
+Then read the body to check that every method and result judgment is supported, that specific numerical values are absent from the abstract, that no placeholder expressions remain anywhere in the abstract, Index Terms, or their LaTeX comments, and that the logical chain is complete. Check smooth, logically accurate connectors, verify that Index Terms are sorted alphabetically (unless the venue specifies otherwise), and confirm the target venue's known length requirements.
 
 For revisions, propose changes and obtain approval before applying them. Include four parts: the complete original abstract, the complete revised abstract, the rationale, and supporting passages from the body. Add translations only when requested.
 

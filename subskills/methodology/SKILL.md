@@ -37,17 +37,19 @@ Briefly explain the role of standard components and give original mechanisms eno
 - Except in the abstract and relevant contribution statements, do not disclose experimental results in this section or earlier. Keep datasets, parameter settings, and experimental engineering details in the experimental section.
 - Distinguish existing components from original organization or mechanisms. Describe necessary established methods briefly and substantially compress nonessential implementation detail.
 - Keep notation and dimensions consistent across equations, text, and figures. Connect inputs to outputs and complete the task formalized in Section II. Check indices, normalization ranges, valid elements, and constraints where needed.
-- Explain solution steps necessary to understand the mechanisms.
+- Explain solution steps necessary to understand the mechanisms. When presenting a solution procedure in an algorithm block (`algorithm`), explicitly cite it in the body following the main skill's cross-reference format (e.g., `Algorithm~\ref{...}`), keep its symbols and inputs/outputs strictly consistent with the text, and include only essential logical steps rather than a code listing.
 - Omit data volumes, full hyperparameter lists, hardware, complexity, and tuning procedures here unless they are part of an innovative contribution. If efficiency or complexity is not a claimed contribution, it need not appear in this section.
+- Keep the heading hierarchy within three levels and avoid fourth-level headings (`\paragraph`) unless strictly necessary; omit subheading levels shorter than roughly 15 lines or dividing a discussion into only two categories, using transitional prose instead.
 - Use affirmative phrasing throughout.
 
 ## Method Figures
 
 - Show the complete model structure or end-to-end data, work, or control flow.
+- **Convey structure visually wherever possible (using schematic modules, networks/topologies, data flows, and tensor/dimension shapes)** so the architecture is immediately clear, limiting text to concise labels or symbols rather than packing sentences into connected boxes; **text regions must occupy at most 20% of the figure area**.
 - Follow the field's scientific visualization conventions.
 - Serve the overall structure or a clear claim and keep the abstraction level consistent.
 - Derive modules, arrows, symbols, and connections from the actual study.
-- Use overview figures for module cooperation and detail figures for innovations. Avoid redundant figures. A complex overview may span both columns if space permits.
+- Use overview figures for module cooperation and detail figures for innovations. Avoid redundant figures. A complex overview may use a two-column spanning figure (`figure*`) if space permits, laid out horizontally in a wide-and-flat proportion (`width >> height`, recommended aspect ratio `>= 2:1`).
 - Keep labels and strokes legible at final column width; labels must not obscure arrows. Reduce whitespace, repeated legends, and decoration.
 - Emphasize research innovation and simplify routine experimental parameters, components, and implementation constraints.
 - **Do not add explanatory phrases or sentences as small gray text inside figures or tables.**
@@ -57,6 +59,6 @@ Briefly explain the role of standard components and give original mechanisms eno
 - Follow the logical structure and expression rules.
 - The overview's first equation clearly represents the model behind the core contribution.
 - Formalize and justify the mechanisms named in the contribution list.
-- Method figures follow the conventions and show no apparent AI-generation or fabrication artifacts.
+- Method figures follow the conventions (primarily visual with text area at most 20% and wide-and-flat proportion for two-column figures) and show no apparent AI-generation or fabrication artifacts; any algorithm blocks are explicitly cited in the body using proper format with consistent notation.
 - Compress non-core engineering detail before cutting innovation explanations.
 - Stay within the hard length limit.
